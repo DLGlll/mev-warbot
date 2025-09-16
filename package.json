@@ -1,0 +1,25 @@
+{
+  "name": "mev-warbot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/index.js",
+    "dev": "node --enable-source-maps --loader ts-node/esm src/index.ts",
+    "smoke": "ts-node src/index.ts smoke",
+    "dryrun": "ts-node src/index.ts backrun:dryrun",
+    "live": "ts-node src/index.ts backrun:live",
+    "sandwich": "ts-node src/index.ts sandwich:live"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ethers": "^6.13.2",
+    "winston": "^3.13.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.4"
+  }
+}

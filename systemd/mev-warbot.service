@@ -1,0 +1,16 @@
+[Unit]
+Description=MEV Warbot
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/mev-warbot
+Environment=NODE_OPTIONS=--enable-source-maps
+EnvironmentFile=%h/mev-warbot/.env
+ExecStart=/usr/bin/node %h/mev-warbot/dist/index.js backrun:live
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
